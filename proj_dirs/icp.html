@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Non-invasive intracranial pulse waveform monitoring — a transcranial ultrasound system with external head-mounted sensors, validated in healthy volunteers and pressure-model experiments.">
+    <title>Non-invasive Intracranial Pulse Waveform Monitoring - Chao Cai 蔡超</title>
+    <link rel="stylesheet" href="../style-cards.css">
+    <style>
+        /* --- Project page additions (intracranial pulse monitoring) --- */
+        .figure-frame {
+            background: #fff;
+            border: 1px solid #e4e4e4;
+            border-radius: 6px;
+            padding: 10px;
+        }
+        .figure-frame img { border-radius: 4px; width: 100%; height: auto; display: block; }
+        .figure-caption { font-size: 0.85rem; color: #888; margin-top: 0.6rem; }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+            gap: 2rem;
+            align-items: start;
+        }
+        .overview-grid p { margin-bottom: 0.8rem; }
+        .key-features { margin: 1rem 0 0; padding-left: 1.3rem; }
+        .key-features li { margin-bottom: 0.4rem; font-size: 0.93rem; }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.4rem;
+        }
+        .feature-grid article { background: #fff; border: 1px solid #e4e4e4; border-radius: 6px; padding: 1.1rem 1.2rem 1.3rem; }
+        .feature-grid h4 { font-size: 0.98rem; color: #1a3a5c; margin-bottom: 0.4rem; }
+        .feature-grid p { font-size: 0.88rem; color: #555; line-height: 1.55; margin: 0; }
+
+        .fig-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.8rem; align-items: start; margin-top: 1.6rem; }
+        .result-tag {
+            display: inline-block;
+            background: #eaf2f8;
+            color: #1a5276;
+            padding: 0.3rem 0.75rem;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.9rem;
+        }
+        .result-block p { font-size: 0.93rem; }
+
+        @media (max-width: 860px) {
+            .overview-grid, .fig-row { grid-template-columns: 1fr; }
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+    <div class="container">
+        <div class="header-identity">
+            <img class="header-photo" src="../images/caichao.jpg" alt="Chao Cai">
+            <div class="header-text">
+                <h1>Chao Cai 蔡超</h1>
+                <p>Associate Professor, College of Life Science and Technology, HUST</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Navigation -->
+<nav class="main-nav">
+    <div class="container">
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../demo.html" class="active">Projects</a></li>
+            <li><a href="../patents.html">Patents</a></li>
+            <li><a href="../photo.html">Photos</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="content-area">
+    <div class="container">
+
+        <div class="page-title">
+            <h2>Non-invasive Intracranial Pulse Waveform Monitoring</h2>
+        </div>
+
+        <!-- Overview -->
+        <section class="section-block">
+            <h3>Overview</h3>
+            <div class="overview-grid">
+                <div>
+                    <p>We developed a transcranial ultrasound monitoring system with external head-mounted sensors and a computer-based recording platform. The system captures continuous intracranial pressure (ICP)-related pulse waveforms and tracks changes in waveform shape &mdash; without any intracranial probe.</p>
+                    <p>Driven by cardiac pulsation and respiration under the Monro&ndash;Kellie constraint, the intracranial pulse carries information about intracranial compliance. Continuous, non-invasive access to this waveform opens the door to long-term monitoring outside the clinic.</p>
+                    <ul class="key-features">
+                        <li>External Tx/Rx ultrasound sensors, fully non-invasive</li>
+                        <li>Beat-by-beat recording of ICP-related pulse waveforms</li>
+                        <li>Characteristic P1&ndash;P3 peaks and shape changes captured</li>
+                        <li>Validated in healthy volunteers and controlled pressure-model experiments</li>
+                    </ul>
+                </div>
+                <figure>
+                    <div class="figure-frame">
+                        <img src="../images/icp-overview.jpg" alt="Monitoring concept illustration: transcranial ultrasound with external Tx and Rx sensors driven by cardiac pulsation and respiration">
+                    </div>
+                    <figcaption class="figure-caption">Monitoring concept: cardiac pulsation and respiration drive the intracranial pulse, recorded transcranially with external Tx/Rx sensors.</figcaption>
+                </figure>
+            </div>
+            <div class="stats-row">
+                <div class="stat-item"><span class="number">7</span><span class="label">Healthy volunteers</span></div>
+                <div class="stat-item"><span class="number">3</span><span class="label">Postural stages</span></div>
+                <div class="stat-item"><span class="number">3</span><span class="label">Waveform patterns validated</span></div>
+            </div>
+        </section>
+
+        <!-- Prototype -->
+        <section class="section-block">
+            <h3>Head-Mounted Prototype</h3>
+            <figure>
+                <div class="figure-frame">
+                    <img src="../images/icp-system.jpg" alt="Head-mounted ultrasound monitoring system and recording computer used in a healthy-volunteer experiment" loading="lazy">
+                </div>
+                <figcaption class="figure-caption">The head-mounted prototype (Tx / Rx) with the PC-based recording platform, shown in a healthy-volunteer experiment.</figcaption>
+            </figure>
+            <div class="feature-grid" style="margin-top: 1.8rem;">
+                <article>
+                    <h4>Non-invasive monitoring</h4>
+                    <p>External sensors only &mdash; no intracranial pressure probe is required.</p>
+                </article>
+                <article>
+                    <h4>Continuous recording</h4>
+                    <p>Tracks pulse waveforms over successive heartbeats without interruption.</p>
+                </article>
+                <article>
+                    <h4>Waveform assessment</h4>
+                    <p>Captures characteristic peaks and changes in pulse shape.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Experimental results -->
+        <section class="section-block">
+            <h3>Experimental Results</h3>
+            <p>Human measurements and controlled pressure-model validation.</p>
+
+            <div class="result-block" style="margin-top: 1.4rem;">
+                <span class="result-tag">In vivo waveform monitoring &middot; 7 volunteers</span>
+                <p>Continuous recordings were collected in healthy volunteers during supine rest, head-down tilt, and recovery. Three-peak-like waveforms and reversible posture-related changes were observed.</p>
+            </div>
+            <div class="fig-row">
+                <figure>
+                    <div class="figure-frame">
+                        <img src="../images/icp-waveforms.png" alt="Continuous reconstructed pulse waveforms during initial rest, head-down tilt, and recovery" loading="lazy">
+                    </div>
+                    <figcaption class="figure-caption">Reconstructed pulse waveforms across the three postural stages.</figcaption>
+                </figure>
+                <figure>
+                    <div class="figure-frame">
+                        <img src="../images/icp-peaks.png" alt="Characteristic P1, P2, and P3 peaks in representative pulse waveforms during the three stages" loading="lazy">
+                    </div>
+                    <figcaption class="figure-caption">Characteristic P1&ndash;P3 peaks remain identifiable in every stage.</figcaption>
+                </figure>
+            </div>
+
+            <div class="result-block" style="margin-top: 2.4rem;">
+                <span class="result-tag">Phantom waveform validation &middot; 3 patterns</span>
+                <p>Normal-like, elevated-ICP-like, and three-equal-peak pressure waveforms were reconstructed and compared with simultaneous pressure references. The median Pearson correlation with the reference waveforms was computed across the three patterns.</p>
+            </div>
+            <div class="fig-row">
+                <figure>
+                    <div class="figure-frame">
+                        <img src="../images/icp-pressure-patterns.png" alt="Reconstructed and reference pressure waveforms for normal-like, elevated-ICP-like, and three-equal-peak patterns" loading="lazy">
+                    </div>
+                    <figcaption class="figure-caption">Reconstructed waveforms closely follow the reference pressure waveforms for all three patterns.</figcaption>
+                </figure>
+                <figure>
+                    <div class="figure-frame">
+                        <img src="../images/icp-correlation.png" alt="Pearson correlation distributions between reconstructed and reference waveforms for the three patterns" loading="lazy">
+                    </div>
+                    <figcaption class="figure-caption">Pearson correlation distributions across the three waveform patterns.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2026 Chao Cai 蔡超 &mdash; Huazhong University of Science and Technology</p>
+    </div>
+</footer>
+
+</body>
+</html>

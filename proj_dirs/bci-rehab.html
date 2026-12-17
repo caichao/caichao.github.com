@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A motor-imagery brain-computer interface rehabilitation training device with 64-channel EEG, 8-channel EMG, and 6-channel functional electrical stimulation.">
+    <title>Motor-Imagery BCI Rehabilitation Training Device - Chao Cai 蔡超</title>
+    <link rel="stylesheet" href="../style-cards.css">
+    <style>
+        /* --- Project page additions (motor-imagery BCI rehab) --- */
+        .figure-frame {
+            background: #fff;
+            border: 1px solid #e4e4e4;
+            border-radius: 6px;
+            padding: 10px;
+        }
+        .figure-frame img { border-radius: 4px; width: 100%; height: auto; }
+        .figure-caption { font-size: 0.85rem; color: #888; margin-top: 0.6rem; }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 2rem;
+            align-items: start;
+        }
+        .overview-grid p { margin-bottom: 0.8rem; }
+        .key-features { margin: 1rem 0 0; padding-left: 1.3rem; }
+        .key-features li { margin-bottom: 0.4rem; font-size: 0.93rem; }
+
+        /* Components */
+        .comp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.2rem;
+        }
+        .comp-card {
+            background: #fff;
+            border: 1px solid #e4e4e4;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .comp-card .comp-visual {
+            height: 180px;
+            background: #f2f4f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+        .comp-card .comp-visual img { max-height: 100%; object-fit: contain; }
+        .comp-card .comp-body { padding: 0.9rem 1rem 1.1rem; }
+        .comp-card h4 { font-size: 0.98rem; color: #1a3a5c; margin-bottom: 0.35rem; }
+        .comp-card p { font-size: 0.86rem; color: #555; line-height: 1.5; }
+
+        /* Training tasks */
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.2rem;
+        }
+        .task-card { background: #fff; border: 1px solid #e4e4e4; border-radius: 6px; overflow: hidden; }
+        .task-card img { width: 100%; height: 140px; object-fit: cover; display: block; background: #eee; }
+        .task-card .task-body { padding: 0.8rem 0.9rem 1rem; }
+        .task-card .task-meta { font-size: 0.78rem; color: #2980b9; font-weight: 600; margin-bottom: 0.2rem; }
+        .task-card h4 { font-size: 0.95rem; color: #1a3a5c; margin-bottom: 0.3rem; }
+        .task-card p { font-size: 0.84rem; color: #555; line-height: 1.5; }
+        .callout {
+            margin-top: 1.2rem;
+            padding: 0.9rem 1.1rem;
+            background: #eaf2f8;
+            border-left: 4px solid #2980b9;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.9rem;
+            color: #2c2c2c;
+        }
+        .callout p { margin: 0; }
+
+        /* Session flow */
+        .flow {
+            display: flex;
+            gap: 0.5rem;
+            align-items: stretch;
+            background: #1a3a5c;
+            border-radius: 6px;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        .flow .node {
+            flex: 1;
+            min-width: 0;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 5px;
+            padding: 0.7rem 0.8rem;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .flow .node b { font-size: 0.85rem; display: block; margin-bottom: 0.2rem; }
+        .flow .node span { font-size: 0.72rem; color: rgba(255,255,255,0.75); line-height: 1.4; }
+        .flow .node.hl { border-color: #2980b9; background: rgba(41,128,185,0.28); }
+        .flow .arrow { flex: 0 0 auto; display: flex; align-items: center; color: rgba(255,255,255,0.6); font-size: 1.1rem; }
+        .flow-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; font-size: 0.85rem; color: #666; margin-bottom: 1.8rem; }
+        .flow-foot p { margin: 0; }
+
+        .steps { counter-reset: step; list-style: none; padding: 0; margin: 0 0 1.5rem; }
+        .steps li { display: grid; grid-template-columns: 34px 1fr; gap: 0.3rem 0.8rem; padding: 0.7rem 0; border-bottom: 1px solid #eee; }
+        .steps li:last-child { border-bottom: none; }
+        .steps .num {
+            grid-row: span 2;
+            width: 30px; height: 30px;
+            border: 1px solid #2980b9;
+            color: #1a5276;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.9rem;
+        }
+        .steps h4 { font-size: 0.95rem; color: #1a3a5c; margin: 0; align-self: center; }
+        .steps p { margin: 0; font-size: 0.88rem; color: #555; }
+
+        /* Workspace points */
+        .ws-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2rem; align-items: start; }
+        .ws-points { list-style: none; padding: 0; margin: 0; }
+        .ws-points li { padding: 0.75rem 0; border-bottom: 1px solid #eee; }
+        .ws-points li:last-child { border-bottom: none; }
+        .ws-points b { display: block; color: #1a3a5c; font-size: 0.93rem; margin-bottom: 0.15rem; }
+        .ws-points span { font-size: 0.86rem; color: #555; line-height: 1.55; }
+
+        /* Analysis */
+        .analysis-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+        .analysis-head p { margin: 0; }
+        .tabs { display: inline-flex; border: 1px solid #e4e4e4; border-radius: 6px; background: #eaf2f8; padding: 3px; }
+        .tabs button {
+            border: 0; border-radius: 4px; cursor: pointer;
+            padding: 0.45rem 0.9rem; font: inherit; font-size: 0.85rem; font-weight: 600;
+            background: transparent; color: #2c2c2c;
+        }
+        .tabs button[aria-selected="true"] { background: #1a3a5c; color: #fff; }
+        .analysis-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin: 1.6rem 0; }
+        .analysis-keys article { border-top: 2px solid #e4e4e4; padding-top: 0.8rem; }
+        .analysis-keys h4 { font-size: 0.95rem; color: #1a3a5c; margin-bottom: 0.3rem; }
+        .analysis-keys p { font-size: 0.86rem; color: #555; margin: 0; }
+        .analysis-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem; align-items: start; }
+        .detail-label { font-size: 0.85rem; font-weight: 700; color: #1a3a5c; margin-bottom: 0.6rem; }
+        .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
+        .pairs span { padding: 0.5rem 0; border-top: 1px solid #eee; font-size: 0.86rem; color: #555; }
+        .pairs b { color: #2980b9; margin-right: 0.4rem; font-variant-numeric: tabular-nums; }
+        .analysis-detail-copy p { font-size: 0.9rem; color: #444; margin-bottom: 0.6rem; }
+        .metric-strip {
+            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+            border-top: 1px solid #e4e4e4; border-bottom: 1px solid #e4e4e4;
+            margin-top: 1.6rem;
+        }
+        .metric-strip article { padding: 0.9rem 0.9rem 0.9rem 0; }
+        .metric-strip h4 { font-size: 0.88rem; color: #1a3a5c; }
+        .metric-strip p { font-size: 0.8rem; color: #777; margin-top: 0.15rem; }
+
+        /* Results */
+        .results-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+        .outcome { padding: 0.8rem 0; border-bottom: 1px solid #eee; }
+        .outcome:last-child { border-bottom: none; }
+        .outcome h4 { font-size: 0.95rem; color: #1a3a5c; margin-bottom: 0.2rem; }
+        .outcome p { font-size: 0.88rem; color: #555; margin: 0; }
+        .scale-row { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.8rem; padding: 0.7rem 0; border-bottom: 1px solid #eee; }
+        .scale-row b { font-size: 0.9rem; color: #1a3a5c; }
+        .scale-row .max { color: #2980b9; font-weight: 700; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+        .scale-row small { grid-column: 1 / -1; font-size: 0.8rem; color: #777; }
+        .scale-note { font-size: 0.83rem; color: #777; margin-top: 0.8rem; }
+
+        @media (max-width: 860px) {
+            .overview-grid, .ws-grid, .analysis-detail, .results-grid, .flow-foot { grid-template-columns: 1fr; }
+            .flow { grid-template-columns: 1fr; gap: 0.4rem; }
+            .flow .arrow { transform: rotate(90deg); justify-content: center; padding: 0.1rem 0; }
+            .analysis-keys { grid-template-columns: 1fr; }
+            .metric-strip { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+    <div class="container">
+        <div class="header-identity">
+            <img class="header-photo" src="../images/caichao.jpg" alt="Chao Cai">
+            <div class="header-text">
+                <h1>Chao Cai 蔡超</h1>
+                <p>Associate Professor, College of Life Science and Technology, HUST</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Navigation -->
+<nav class="main-nav">
+    <div class="container">
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../demo.html" class="active">Projects</a></li>
+            <li><a href="../patents.html">Patents</a></li>
+            <li><a href="../photo.html">Photos</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="content-area">
+    <div class="container">
+
+        <div class="page-title">
+            <h2>Motor-Imagery BCI Rehabilitation Training Device</h2>
+        </div>
+
+        <!-- Overview -->
+        <section class="section-block">
+            <h3>Overview</h3>
+            <div>
+                    <p>This motor-imagery brain&ndash;computer interface (BCI) rehabilitation training device cues the participant through imagined movements, records scalp EEG and muscle responses, and delivers functional electrical stimulation (FES) under clinician control &mdash; connecting rehabilitation training with EEG analysis, session recording, and physician review.</p>
+                    <p>The workstation combines electrode mapping, live signal display, task selection, and stimulation control in one interface, so a physician can configure, monitor, and document an entire training session without switching tools.</p>
+                    <ul class="key-features">
+                        <li>Synchronized EEG / EMG acquisition in the same session record</li>
+                        <li>Guided motor-imagery task scenes for upper and lower limbs</li>
+                        <li>Real-time ERD/ERS analysis with eLORETA source localization</li>
+                        <li>Clinician-controlled functional electrical stimulation</li>
+                        <li>Session replay and printable reports with functional scales</li>
+                    </ul>
+            </div>
+            <div class="stats-row">
+                <div class="stat-item"><span class="number">64</span><span class="label">EEG channels</span></div>
+                <div class="stat-item"><span class="number">8</span><span class="label">EMG channels</span></div>
+                <div class="stat-item"><span class="number">6</span><span class="label">FES output channels</span></div>
+            </div>
+        </section>
+
+        <!-- System components -->
+        <section class="section-block">
+            <h3>System Components</h3>
+            <div class="comp-grid">
+                <div class="comp-card">
+                    <div class="comp-body">
+                        <h4>EEG Cap</h4>
+                        <p>Records scalp EEG during the resting baseline, sustained motor imagery, and formal training.</p>
+                    </div>
+                </div>
+                <div class="comp-card">
+                    <div class="comp-body">
+                        <h4>Signal Acquisition Unit</h4>
+                        <p>Synchronizes EEG and EMG and stores both streams in the same session record.</p>
+                    </div>
+                </div>
+                <div class="comp-card">
+                    <div class="comp-visual"><img src="../images/electrodes.svg" alt="Surface electrodes and lead wires" loading="lazy"></div>
+                    <div class="comp-body">
+                        <h4>EMG &amp; Stimulation Electrodes</h4>
+                        <p>Capture muscle responses and deliver functional electrical stimulation under clinician control.</p>
+                    </div>
+                </div>
+                <div class="comp-card">
+                    <div class="comp-body">
+                        <h4>Workstation &amp; Displays</h4>
+                        <p>Show live waveforms, task scenes, the control interface, and session reports.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="callout">
+                <p>With a camera attached, the system can also record training video and posture.</p>
+            </div>
+        </section>
+
+        <!-- Training tasks -->
+        <section class="section-block">
+            <h3>From Imagined Movements to Training Tasks</h3>
+            <p>The physician picks the trained side, joint, and movement. The screen then cues the participant to perform motor imagery while the workstation displays EEG discrimination, EMG responses, and stimulation events in real time.</p>
+            <div class="task-grid">
+                <div class="task-card">
+                    <div class="task-body">
+                        <p class="task-meta">Upper limb &middot; shoulder, elbow, wrist</p>
+                        <h4>Basketball Shooting</h4>
+                        <p>Imagine lifting the arm and shooting on cue. The interface shows the current round and task feedback.</p>
+                    </div>
+                </div>
+                <div class="task-card">
+                    <div class="task-body">
+                        <p class="task-meta">Upper limb &middot; shoulder, elbow, wrist</p>
+                        <h4>Vegetable Cutting</h4>
+                        <p>Turns a repetitive upper-limb motion into a clear task scene with round-by-round feedback.</p>
+                    </div>
+                </div>
+                <div class="task-card">
+                    <div class="task-body">
+                        <p class="task-meta">Upper limb &middot; elbow</p>
+                        <h4>Dumbbell Curl</h4>
+                        <p>Cues elbow flexion and extension, with completion feedback for every repetition.</p>
+                    </div>
+                </div>
+                <div class="task-card">
+                    <div class="task-body">
+                        <p class="task-meta">Lower limb &middot; knee</p>
+                        <h4>Knee-Lift Racing</h4>
+                        <p>Pairs knee-lift training with a racing scene, so task progress and movement triggers are easy to see.</p>
+                    </div>
+                </div>
+                <div class="task-card">
+                    <div class="task-body">
+                        <p class="task-meta">Lower limb &middot; ankle</p>
+                        <h4>Ball Kicking</h4>
+                        <p>Organizes lower-limb training around a kicking movement, logging each cue and motion response.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="callout">
+                <p>Every task works on either side: the interface switches between left and right and can browse tasks by joint (wrist, elbow, knee, ankle). Stimulation sites and session duration are configured to match each training plan.</p>
+            </div>
+        </section>
+
+        <!-- Session flow -->
+        <section class="section-block">
+            <h3>How a Session Comes Together</h3>
+            <p>EEG, EMG, task scenes, and stimulation events all share one training record.</p>
+            <div class="flow" role="img" aria-label="EEG cap and EMG electrodes feed the acquisition unit; the training workstation cues movements and analyzes signals in real time; the FES unit delivers the planned stimulation; everything is saved as one session record">
+                <div class="node"><b>64-ch EEG</b><span>scalp signals</span></div>
+                <div class="arrow">&rarr;</div>
+                <div class="node"><b>8-ch EMG</b><span>muscle response</span></div>
+                <div class="arrow">&rarr;</div>
+                <div class="node"><b>Acquisition unit</b><span>synchronized sampling</span></div>
+                <div class="arrow">&rarr;</div>
+                <div class="node hl"><b>Training workstation</b><span>movement cues &middot; signal analysis &middot; live display</span></div>
+                <div class="arrow">&rarr;</div>
+                <div class="node"><b>6-ch FES</b><span>planned stimulation</span></div>
+                <div class="arrow">&rarr;</div>
+                <div class="node"><b>Session record</b><span>waveforms &middot; events &middot; evaluations</span></div>
+            </div>
+            <div class="flow-foot">
+                <p>Before each session, the physician checks the participant and electrodes, configures the tasks and stimulation plan, and monitors responses throughout training.</p>
+                <p>Manual test pulses fire one output group at a time, with at least 5 seconds between consecutive tests.</p>
+            </div>
+            <ol class="steps">
+                <li><span class="num">1</span><h4>Wear &amp; connect</h4><p>Put on the EEG cap, place the electrodes, and check the live waveforms on the workstation.</p></li>
+                <li><span class="num">2</span><h4>Record baseline references</h4><p>Capture 10 seconds of rest and 10 seconds of sustained motor imagery.</p></li>
+                <li><span class="num">3</span><h4>Train on cue</h4><p>Choose limb, side, and task, then follow EEG, EMG, and stimulation events in real time.</p></li>
+                <li><span class="num">4</span><h4>Save &amp; review</h4><p>Open the report, replay the session, and record patient feedback and physician evaluations.</p></li>
+            </ol>
+        </section>
+
+        <!-- Workstation interface -->
+        <section class="section-block">
+            <h3>Inside the Workstation Interface</h3>
+            <ul class="ws-points">
+                    <li><b>Electrode mapping</b><span>See all 64 channel positions, with the active 8 channels grouped for quick checks.</span></li>
+                    <li><b>Live acquisition</b><span>Inspect EEG and EMG waveforms and spectra, with adjustable time window and amplitude range.</span></li>
+                    <li><b>Training selection</b><span>Choose side, joint, and movement; start, pause, or end the session.</span></li>
+                    <li><b>Stimulation control</b><span>Set intensity, period, and output channels; manual tests keep the 5-second minimum interval.</span></li>
+            </ul>
+            <figure>
+                <div class="figure-frame">
+                    <img src="../images/training-ui.svg" alt="Schematic of the motor-imagery training interface: electrode positions, left/right EEG channels, task cue, and feedback" loading="lazy">
+                </div>
+                <figcaption class="figure-caption">Schematic of the training interface: electrode positions, left/right EEG channels, task cue, and feedback. Waveforms are demo data.</figcaption>
+            </figure>
+        </section>
+
+        <!-- Data analysis -->
+        <section class="section-block">
+            <h3>Data Analysis</h3>
+            <div class="analysis-head">
+                <p>During training, the system shows EEG and EMG waveforms, spectra, and the mean power of the most recent 10 seconds.</p>
+                <div class="tabs" role="tablist" aria-label="Switch demo frequency band">
+                    <button type="button" id="tab-mu" role="tab" aria-selected="true" data-band="mu">μ band &middot; 8–13 Hz</button>
+                    <button type="button" id="tab-beta" role="tab" aria-selected="false" data-band="beta" tabindex="-1">β band &middot; 13–30 Hz</button>
+                </div>
+            </div>
+            <figure>
+                <div class="figure-frame" id="analysis-preview" role="tabpanel" aria-labelledby="tab-mu">
+                    <img id="analysis-image" src="../images/analysis-mu.svg" alt="EEG analysis example in the μ band: ERD/ERS scalp topography, eLORETA source localization, and power-change curves" loading="lazy">
+                </div>
+                <figcaption class="figure-caption">Resting baseline and sustained-imagery references are recorded separately. Source localization requires a matched head model.</figcaption>
+            </figure>
+            <div class="analysis-keys">
+                <article>
+                    <h4>ERD &amp; ERS</h4>
+                    <p>Track power drops and rebounds in each EEG band relative to the resting baseline.</p>
+                </article>
+                <article>
+                    <h4>ERD/ERS Scalp Topography</h4>
+                    <p>See where the changes appear on the scalp, contrasting left and right motor channels.</p>
+                </article>
+                <article>
+                    <h4>eLORETA Source Localization</h4>
+                    <p>View the estimated cortical activity and how the source power evolves over time.</p>
+                </article>
+            </div>
+            <div class="analysis-detail">
+                <div>
+                    <p class="detail-label">Left / right motor-area channel pairs</p>
+                    <div class="pairs">
+                        <span><b>1 &harr; 5</b> FC3 &harr; FC4</span>
+                        <span><b>2 &harr; 6</b> C3 &harr; C4</span>
+                        <span><b>3 &harr; 7</b> CP3 &harr; CP4</span>
+                        <span><b>4 &harr; 8</b> C1 &harr; C2</span>
+                    </div>
+                </div>
+                <div class="analysis-detail-copy">
+                    <p class="detail-label">What the physician can review</p>
+                    <p>Scalp maps show the location and direction of ERD/ERS. The time curves update with the mean power of the most recent 10 seconds. eLORETA source estimates appear whenever a matching head forward model is available.</p>
+                </div>
+            </div>
+            <div class="metric-strip">
+                <article><h4>μ rhythm</h4><p>8–13 Hz power change</p></article>
+                <article><h4>β rhythm</h4><p>13–30 Hz power change</p></article>
+                <article><h4>Scalp map</h4><p>left / right hemisphere contrast</p></article>
+                <article><h4>eLORETA</h4><p>spatial source-power estimate</p></article>
+            </div>
+        </section>
+
+        <!-- Results & reports -->
+        <section class="section-block">
+            <h3>Training Results &amp; Reports</h3>
+            <div>
+                    <div class="outcome">
+                        <h4>Session record</h4>
+                        <p>Review the tasks, trained side, duration, and the stimulation event timeline.</p>
+                    </div>
+                    <div class="outcome">
+                        <h4>EEG &amp; EMG results</h4>
+                        <p>Replay waveforms, band-power changes, scalp maps, and source localization.</p>
+                    </div>
+                    <div class="outcome">
+                        <h4>Functional scores</h4>
+                        <p>Physicians enter FMA upper- and lower-limb scores and the ARAT upper-limb score.</p>
+                    </div>
+                    <div class="outcome">
+                        <h4>Session evaluation</h4>
+                        <p>Record patient comfort, fatigue, and pain, plus the physician's observations. Entries can be added or revised per session.</p>
+                    </div>
+                    <p style="font-size: 0.85rem; color: #777; margin-top: 1rem;">Sessions can be replayed and reports printed. Sample scores are left blank for physicians to fill in their assessments.</p>
+                </div>
+            </div>
+            <div style="margin-top: 2rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.8fr); gap: 2.5rem; align-items: start;" class="scales-wrap">
+                <div>
+                    <p class="detail-label">Functional assessment scales</p>
+                    <div class="scale-row"><b>FMA &mdash; upper limb</b><span class="max">max 66</span><small>Rated item by item by the physician.</small></div>
+                    <div class="scale-row"><b>FMA &mdash; lower limb</b><span class="max">max 34</span><small>Rated item by item by the physician.</small></div>
+                    <div class="scale-row"><b>ARAT &mdash; upper limb</b><span class="max">max 57</span><small>Covers upper-limb motion and grasp ability.</small></div>
+                </div>
+                <p class="scale-note">Scale scores are rated by physicians. The EEG/EMG metrics document the training process itself and are reviewed separately from the functional scales.</p>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2026 Chao Cai 蔡超 &mdash; Huazhong University of Science and Technology</p>
+    </div>
+</footer>
+
+<script>
+    'use strict';
+    (function () {
+        const bandImages = { mu: '../images/analysis-mu.svg', beta: '../images/analysis-beta.svg' };
+        const image = document.getElementById('analysis-image');
+        const buttons = Array.from(document.querySelectorAll('[data-band]'));
+        function setBand(band, focus) {
+            buttons.forEach(function (b) {
+                const active = b.dataset.band === band;
+                b.setAttribute('aria-selected', String(active));
+                b.tabIndex = active ? 0 : -1;
+                if (active && focus) b.focus();
+            });
+            const label = band === 'mu' ? 'μ' : 'β';
+            image.src = bandImages[band];
+            image.alt = 'EEG analysis example in the ' + label + ' band: ERD/ERS scalp topography, eLORETA source localization, and power-change curves';
+            document.getElementById('analysis-preview').setAttribute('aria-labelledby', band === 'mu' ? 'tab-mu' : 'tab-beta');
+        }
+        buttons.forEach(function (b) {
+            b.addEventListener('click', function () { setBand(b.dataset.band); });
+            b.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    setBand(b.dataset.band === 'mu' ? 'beta' : 'mu', true);
+                }
+            });
+        });
+    })();
+</script>
+
+</body>
+</html>
